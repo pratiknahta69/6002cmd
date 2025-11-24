@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if product %}Edit{% else %}Create{% endif %} Product</h2>
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Title: <input name="title" value="{{ product.title if product else '' }}"></label><br>
+    <label>Description:<br>
+        <textarea name="description" rows="4" cols="50">{{ product.description if product else '' }}</textarea>
+    </label><br>
+    <label>Price: <input name="price" value="{{ product.price if product else '' }}"></label><br>
+    <label>Stock: <input name="stock" value="{{ product.stock if product else '0' }}"></label><br>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}

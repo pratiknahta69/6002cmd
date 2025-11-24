@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Seller Dashboard</h2>
+<p><a href="{{ url_for('seller.create_product') }}">Create new product</a> | <a href="{{ url_for('seller.transactions') }}">View transactions</a></p>
+<table border="1" cellpadding="4">
+<tr><th>ID</th><th>Title</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+{% for p in products %}
+<tr>
+  <td>{{ p.id }}</td>
+  <td>{{ p.title }}</td>
+  <td>{{ p.price }}</td>
+  <td>{{ p.stock }}</td>
+  <td><a href="{{ url_for('seller.edit_product', product_id=p.id) }}">Edit</a></td>
+</tr>
+{% else %}
+<tr><td colspan="5">No products yet.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

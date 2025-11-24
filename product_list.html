@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Products</h2>
+<form method="GET">
+    <input name="q" value="{{ search_term or '' }}" placeholder="Search products">
+    <button type="submit">Search</button>
+</form>
+<ul>
+{% for p in products %}
+  <li>
+    <a href="{{ url_for('shop.product_detail', product_id=p.id) }}">{{ p.title }}</a>
+    - £{{ p.price }} (Stock: {{ p.stock }})
+  </li>
+{% else %}
+  <li>No products found.</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ product.title }}</h2>
+<p>{{ product.description }}</p>
+<p>Price: £{{ product.price }} | Stock: {{ product.stock }}</p>
+
+{% if current_user.is_authenticated %}
+<form method="POST" action="{{ url_for('order.buy', product_id=product.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Buy Now</button>
+</form>
+{% else %}
+<p><a href="{{ url_for('auth.login') }}">Log in</a> to purchase.</p>
+{% endif %}
+
+<hr>
+<h3>Reviews</h3>
+<ul>
+{% for r in reviews %}
+  <li>
+    <strong>Rating:</strong> {{ r.rating }} / 5<br>
+    <small>By user {{ r.user_id }} on {{ r.created_at }}</small><br>
+    <div>{{ r.body_sanitised | safe }}</div>
+    {% if r.image_filename %}
+      <div><img src="{{ url_for('static', filename='uploads/reviews/' ~ r.image_filename) }}" alt="review image" style="max-width:200px;"></div>
+    {% endif %}
+  </li>
+{% else %}
+  <li>No reviews yet.</li>
+{% endfor %}
+</ul>
+
+{% if current_user.is_authenticated %}
+<h4>Leave a review</h4>
+<form method="POST" action="{{ url_for('shop.add_review', product_id=product.id) }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Rating:
+        <select name="rating">
+            {% for i in range(1,6) %}
+            <option value="{{ i }}">{{ i }}</option>
+            {% endfor %}
+        </select>
+    </label><br>
+    <label>Review (supports basic HTML like &lt;b&gt;, &lt;i&gt;):<br>
+        <textarea name="review" rows="4" cols="50"></textarea>
+    </label><br>
+    <label>Image: <input type="file" name="image"></label><br>
+    <button type="submit">Submit Review</button>
+</form>
+{% else %}
+<p><a href="{{ url_for('auth.login') }}">Log in</a> to leave a review.</p>
+{% endif %}
+{% endblock %}
